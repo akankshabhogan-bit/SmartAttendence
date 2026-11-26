@@ -1,0 +1,375 @@
+
+/* =========================================
+   SMARTATTEND - TIMETABLE
+   Shared sidebar from attendence.css
+   ========================================= */
+
+.timetable-page {
+    width: 100%;
+    height: calc(100% - 60px);
+    padding: 15px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    overflow: auto;
+    background: linear-gradient(135deg,#f7faff,#e8f3ff);
+}
+
+/* TITLE */
+.timetable-page .page-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.timetable-page .title-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    background: #d7f5f8;
+    color: #078ba2;
+    font-size: 30px;
+}
+
+.timetable-page .page-title h2 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #101d50;
+}
+
+.timetable-page .page-title p {
+    font-size: 13px;
+    color: #667c99;
+}
+
+/* FILTERS */
+.timetable-filter-card {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr)) auto;
+    align-items: end;
+    gap: 18px;
+    padding: 14px 18px;
+    border: 1px solid #d0e1f5;
+    border-radius: 17px;
+    background: rgba(255,255,255,.72);
+    flex-shrink: 0;
+}
+
+.timetable-filter-card .filter-field {
+    min-width: 0;
+}
+
+.timetable-filter-card label {
+    display: block;
+    margin-bottom: 7px;
+    color: #101d50;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.timetable-filter-card select {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1.5px solid #c7d9f2;
+    border-radius: 12px;
+    background: #fff;
+    color: #10204d;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.subject-details-button {
+    height: 44px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 13px;
+    background: #079ba6;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.subject-details-button:hover {
+    background: #087f94;
+}
+
+/* TIMETABLE CARD */
+.timetable-card {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #c8def5;
+    border-radius: 18px;
+    background: rgba(255,255,255,.7);
+}
+
+.timetable-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.timetable-grid {
+    display: grid;
+    grid-template-columns:
+        11fr 12.5fr 12.5fr 5.5fr
+        12.5fr 12.5fr 5.5fr 12.5fr 12.5fr;
+    grid-template-rows: 58px repeat(6,minmax(68px,auto));
+    gap: 4px;
+    width: 100%;
+    min-width: 1080px;
+}
+
+/* CELLS */
+.grid-cell {
+    min-width: 0;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* HEADER */
+.header-cell {
+    min-height: 58px;
+    background: #092957;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+/* DAYS */
+.day-name {
+    background: #c5e2fb;
+    color: #0b2855;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* SUBJECTS */
+.subject-box {
+    color: #092957;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.subject-box small {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.blue {
+    background: #b8dcf8;
+}
+
+.purple {
+    background: #dfccfa;
+}
+
+.green {
+    background: #cdf7ca;
+}
+
+.yellow {
+    background: #ffebad;
+}
+
+.pink {
+    background: #f8cadd;
+}
+
+.cyan {
+    background: #a9efed;
+}
+
+.empty {
+    background: #e2ebf5;
+}
+
+.lab-box {
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+/* BREAK COLUMNS */
+.break-column {
+    grid-row: 1 / span 7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 3px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.short-break {
+    grid-column: 4;
+    background: #c9f2f8;
+    color: #087c91;
+}
+
+.lunch-break {
+    grid-column: 7;
+    background: #fff0c9;
+    color: #9a5a00;
+}
+
+.break-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.break-icon {
+    font-size: 27px;
+}
+
+.break-content strong {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.break-content small {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* HIDE UNUSED DAYS */
+.day-hidden {
+    display: none !important;
+}
+
+/* POPUP */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(4,25,52,.55);
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.subject-modal {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 25px;
+    border: 1px solid #c8def5;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+.subject-modal h2 {
+    color: #0b2855;
+    font-size: 22px;
+}
+
+.modal-subtitle {
+    margin: 5px 0 16px;
+    color: #667c99;
+    font-size: 12px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #0b2855;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.subject-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.subject-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #edf5ff;
+    color: #0b2855;
+    font-size: 12px;
+}
+
+.subject-list span {
+    color: #667c99;
+    text-align: right;
+}
+
+/* LAPTOP */
+@media (max-width: 1100px) {
+    .timetable-filter-card {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .subject-details-button {
+        width: 100%;
+    }
+}
+
+/* TABLET */
+@media (max-width: 950px) {
+    .timetable-page {
+        height: auto;
+        min-height: calc(100vh - 60px);
+        overflow: visible;
+    }
+
+    .timetable-card {
+        overflow-x: auto;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .timetable-page {
+        padding: 10px 8px;
+        gap: 10px;
+    }
+
+    .timetable-filter-card {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .timetable-page .page-title h2 {
+        font-size: 22px;
+    }
+
+    .timetable-grid {
+        min-width: 1080px;
+    }
+}

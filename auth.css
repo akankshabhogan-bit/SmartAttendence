@@ -1,0 +1,420 @@
+
+/* =====================================
+   SMARTATTEND LOGIN PAGE - COMPLETE CSS
+===================================== */
+
+.auth-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: #062c4c;
+    overflow-x: hidden;
+}
+
+.auth-page * {
+    box-sizing: border-box;
+}
+
+/* MAIN BACKGROUND AND LAYOUT */
+
+.login-main {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 108px);
+    min-height: 560px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 65px;
+    padding: 25px 5%;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(2, 35, 65, 0.90),
+            rgba(2, 48, 82, 0.72),
+            rgba(2, 43, 75, 0.30)
+        ),
+        url("college-building.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* WELCOME SECTION */
+
+.login-welcome {
+    position: relative;
+    z-index: 1;
+
+    width: 500px;
+    max-width: 500px;
+    flex: 0 1 500px;
+
+    color: white;
+}
+
+.login-welcome h1 {
+    font-size: clamp(32px, 3.5vw, 48px);
+    line-height: 1.15;
+    font-weight: 800;
+    margin: 0 0 15px;
+    color: white;
+}
+
+.login-welcome h1 span {
+    color: #08d8e5;
+}
+
+.welcome-line {
+    width: 55px;
+    height: 5px;
+    background: #08d8e5;
+    border-radius: 5px;
+    margin: 20px 0;
+}
+
+.login-welcome p {
+    max-width: 440px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+    color: white;
+}
+
+.login-welcome ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.login-welcome li {
+    font-size: 13px;
+    margin: 14px 0;
+    color: white;
+}
+
+/* LOGIN CARD */
+
+.auth-card {
+    position: relative;
+    z-index: 2;
+
+    width: 410px;
+    max-width: 100%;
+    flex-shrink: 0;
+
+    margin: 0;
+    padding: 22px 25px;
+
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* LOGIN ICON */
+
+.login-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 8px;
+
+    border-radius: 50%;
+    background: #d9fbfc;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+
+    font-size: 24px;
+}
+
+/* LOGIN HEADING */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.auth-heading h1 {
+    color: #101820;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.auth-heading p {
+    color: #42546a;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* TEACHER AND STUDENT TABS */
+
+.role-tabs {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.role-tab {
+    flex: 1;
+    height: 38px;
+
+    border: 1px solid #d2dce7;
+    border-radius: 7px;
+
+    background: #f5f8fc;
+    color: #123653;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.role-tab.active {
+    background: #063b63;
+    border-color: #063b63;
+    color: white;
+}
+
+/* FORM LABELS */
+
+#loginForm > label {
+    display: block;
+    color: #111827;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* USER ID INPUT */
+
+#loginForm > input[type="text"] {
+    width: 100%;
+    height: 38px;
+
+    padding: 0 11px;
+
+    border: 1px solid #bfcbd7;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    margin-bottom: 11px;
+    outline: none;
+}
+
+/* PASSWORD INPUT */
+
+.password-box {
+    display: flex;
+    width: 100%;
+    height: 38px;
+    margin-bottom: 10px;
+}
+
+.password-box input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 0 11px;
+
+    border: 1px solid #bfcbd7;
+    border-right: none;
+    border-radius: 7px 0 0 7px;
+
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.password-box button {
+    width: 42px;
+
+    border: 1px solid #bfcbd7;
+    border-radius: 0 7px 7px 0;
+
+    background: white;
+    color: #123653;
+    cursor: pointer;
+}
+
+#loginForm input:focus {
+    border-color: #08b9ca;
+}
+
+/* REMEMBER ME AND FORGOT PASSWORD */
+
+.auth-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 7px 0 15px;
+    font-size: 11px;
+    gap: 8px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    color: #1c2938;
+    white-space: nowrap;
+}
+
+.remember-option input {
+    accent-color: #05b9ca;
+}
+
+.auth-options a {
+    color: #064baf;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* SIGN IN BUTTON */
+
+.auth-submit {
+    width: 100%;
+    height: 40px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #08cbd5;
+    color: #001d35;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.auth-submit:hover {
+    background: #00b6c4;
+}
+
+/* MESSAGE */
+
+.auth-message {
+    font-size: 11px;
+    text-align: center;
+    margin: 5px 0 0;
+}
+
+/* SIGN UP LINK */
+
+.auth-bottom {
+    border-top: 1px solid #e0e5eb;
+    margin-top: 12px;
+    padding-top: 11px;
+
+    text-align: center;
+    font-size: 11px;
+    color: #172435;
+}
+
+.auth-bottom a {
+    color: #064baf;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* SHORT DESKTOP SCREENS */
+
+@media (max-height: 750px) and (min-width: 901px) {
+    .login-main {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .auth-card {
+        padding: 16px 23px;
+    }
+
+    .login-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 21px;
+        margin-bottom: 5px;
+    }
+
+    .auth-heading {
+        margin-bottom: 10px;
+    }
+
+    .role-tabs {
+        margin-bottom: 9px;
+    }
+
+    #loginForm > input[type="text"] {
+        margin-bottom: 8px;
+    }
+
+    .auth-options {
+        margin: 5px 0 10px;
+    }
+
+    .auth-bottom {
+        margin-top: 8px;
+        padding-top: 8px;
+    }
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+    .login-main {
+        height: auto;
+        min-height: calc(100vh - 108px);
+
+        flex-direction: column;
+        justify-content: center;
+
+        gap: 25px;
+        padding: 30px 18px;
+
+        overflow: visible;
+    }
+
+    .login-welcome {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .login-welcome h1 {
+        font-size: 32px;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 410px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-main {
+        padding: 22px 13px;
+    }
+
+    .auth-card {
+        padding: 19px 16px;
+    }
+
+    .login-welcome h1 {
+        font-size: 28px;
+    }
+}

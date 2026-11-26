@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttend | Settings</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="setting.css">
+    <script src="setting.js" defer></script>
+</head>
+
+<body>
+<div class="app">
+
+    <!-- SIDEBAR (same as the Attendance and Dashboard pages) -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="cap-logo">🎓</div>
+            <h1>Smart<span>Attend</span></h1>
+            <p>Attendance Made Smart</p>
+        </div>
+
+        <nav class="navigation">
+            <a class="nav-link" href="dashboard.html">
+                <span class="nav-icon">⌂</span><span>Dashboard</span>
+            </a>
+
+            <a class="nav-link" href="attendence.html">
+                <span class="nav-icon">☑</span><span>Attendance</span>
+            </a>
+
+            <a class="nav-link" href="student.html">
+                <span class="nav-icon">♙</span><span>Students Info</span>
+            </a>
+
+            <a class="nav-link" href="timetable.html">
+                <span class="nav-icon">▦</span><span>Timetable</span>
+            </a>
+
+            <a class="nav-link" href="report.html">
+                <span class="nav-icon">▥</span><span>Reports</span>
+            </a>
+
+            <a class="nav-link active" href="setting.html" id="settingsLink">
+                <span class="nav-icon">⚙</span><span>Settings</span>
+            </a>
+
+            <a class="nav-link logout-link" href="logout.html">
+                <span class="nav-icon">⇥</span><span>Logout</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-cap">🎓</div>
+            <p>Track. Manage.<br>Achieve.</p>
+        </div>
+
+        <div class="wave wave-one"></div>
+        <div class="wave wave-two"></div>
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"
+                    type="button" aria-label="Toggle sidebar">☰</button>
+
+            <div class="top-profile">
+
+                <div class="notification">♧<span>2</span></div>
+
+                <div class="profile-dropdown">
+                    <button class="profile-button" id="profileButton"
+                            type="button" aria-expanded="false">
+
+                        <span class="avatar" id="topAvatar">SA</span>
+
+                        <span class="profile-name">
+                            <strong id="topName">Prof. Shilpa Awati</strong>
+                        </span>
+
+                        <span class="dropdown-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="2.5" stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu">
+                        <h4>Faculty Details</h4>
+                        <p><strong>SST:</strong> Prof. Shilpa Awati</p>
+                        <p><strong>DSP:</strong> Dr. Sridhar Iyer / Dr. Veena I.P.</p>
+                        <p><strong>ENS:</strong> Prof. Vandana J.</p>
+                        <p><strong>DC:</strong> Dr. Sidramayya Mathad</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <div class="content">
+
+            <!-- ============ VIEW 1: SETTINGS HOME ============ -->
+            <section class="view active" id="view-home">
+
+                <div class="page-title">
+                    <div class="title-icon">⚙</div>
+                    <div>
+                        <h2>Settings</h2>
+                        <p>Manage your account and application details</p>
+                    </div>
+                </div>
+
+                <div class="settings-cards">
+
+                    <button type="button" class="settings-card card-profile" data-view="profile">
+                        <span class="settings-card-icon">♙</span>
+                        <span class="settings-card-text">
+                            <strong>Profile</strong>
+                            <small>View and update your profile details</small>
+                        </span>
+                        <span class="settings-card-arrow">›</span>
+                    </button>
+
+                    <button type="button" class="settings-card card-about" data-view="about">
+                        <span class="settings-card-icon">ⓘ</span>
+                        <span class="settings-card-text">
+                            <strong>About</strong>
+                            <small>Know more about SmartAttend</small>
+                        </span>
+                        <span class="settings-card-arrow">›</span>
+                    </button>
+
+                </div>
+            </section>
+
+
+            <!-- ============ VIEW 2: PROFILE ============ -->
+            <section class="view" id="view-profile">
+
+                <div class="page-title">
+                    <button type="button" class="back-link" data-view="home"
+                            aria-label="Back to Settings">←</button>
+                    <div class="title-icon">♙</div>
+                    <div>
+                        <h2>Profile</h2>
+                        <p>View and update your profile details</p>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+
+                    <!-- Left: photo and name -->
+                    <div class="profile-left">
+
+                        <div class="photo-wrap">
+                            <div class="photo-circle" id="photoCircle">
+                                <svg class="default-avatar" id="defaultAvatar"
+                                     viewBox="0 0 100 100" aria-hidden="true">
+                                    <path d="M20 100c0-22 14-34 30-34s30 12 30 34z" fill="#0f2a4d"/>
+                                    <path d="M42 62h16v12H42z" fill="#f1b48a"/>
+                                    <ellipse cx="50" cy="42" rx="17" ry="20" fill="#f6c4a0"/>
+                                    <path d="M31 46c-4-26 6-34 19-34s23 8 19 34c-1-12-6-22-19-22S32 34 31 46z" fill="#1b2340"/>
+                                    <path d="M33 44c0 22-4 28-8 32 10 4 18-2 20-10-8-4-10-12-12-22z" fill="#1b2340"/>
+                                    <path d="M67 44c0 22 4 28 8 32-10 4-18-2-20-10 8-4 10-12 12-22z" fill="#1b2340"/>
+                                </svg>
+                                <img id="photoImage" alt="Profile photo" hidden>
+                            </div>
+
+                            <button type="button" class="camera-btn" id="cameraBtn"
+                                    aria-label="Change profile photo">📷</button>
+
+                            <input type="file" id="photoInput" accept="image/*" hidden>
+                        </div>
+
+                        <h3 id="cardName">Prof. Shilpa Awati</h3>
+                        <p class="role">Faculty</p>
+                        <span class="dept-pill" id="cardDept">ECE Department</span>
+                    </div>
+
+                    <!-- Right: form -->
+                    <form class="profile-right" id="profileForm" novalidate>
+
+                        <h3 class="form-heading"><span>♙</span> Personal Information</h3>
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label for="fullName">Full Name</label>
+                                <div class="input-box">
+                                    <span class="input-icon">♙</span>
+                                    <input type="text" id="fullName" autocomplete="name">
+                                </div>
+                                <small class="error" id="errName"></small>
+                            </div>
+
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <div class="input-box">
+                                    <span class="input-icon">✉</span>
+                                    <input type="email" id="email" autocomplete="email">
+                                </div>
+                                <small class="error" id="errEmail"></small>
+                            </div>
+
+                            <div class="field">
+                                <label for="phone">Phone Number</label>
+                                <div class="input-box">
+                                    <span class="input-icon">☎</span>
+                                    <input type="tel" id="phone" inputmode="numeric"
+                                           maxlength="10" autocomplete="tel">
+                                </div>
+                                <small class="error" id="errPhone"></small>
+                            </div>
+
+                            <div class="field">
+                                <label for="department">Department</label>
+                                <div class="input-box">
+                                    <span class="input-icon">▣</span>
+                                    <select id="department">
+                                        <option value="ECE">ECE</option>
+                                        <option value="CSE">CSE</option>
+                                        <option value="EEE">EEE</option>
+                                        <option value="ME">ME</option>
+                                        <option value="CIVIL">CIVIL</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="designation">Designation</label>
+                                <div class="input-box">
+                                    <span class="input-icon">▤</span>
+                                    <input type="text" id="designation">
+                                </div>
+                                <small class="error" id="errDesignation"></small>
+                            </div>
+
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
+                            <button type="submit" class="btn-update">✓ &nbsp; Update Profile</button>
+                        </div>
+                    </form>
+
+                </div>
+            </section>
+
+
+            <!-- ============ VIEW 3: ABOUT ============ -->
+            <section class="view" id="view-about">
+
+                <div class="page-title">
+                    <button type="button" class="back-link" data-view="home"
+                            aria-label="Back to Settings">←</button>
+                    <div class="title-icon">ⓘ</div>
+                    <div>
+                        <h2>About</h2>
+                        <p>Know more about SmartAttend</p>
+                    </div>
+                </div>
+
+                <div class="about-card">
+
+                    <div class="about-top">
+
+                        <div class="about-art">
+                            <div class="art-blob"></div>
+                            <div class="laptop">
+                                <div class="laptop-screen">
+                                    <span class="laptop-cap">🎓</span>
+                                    <strong>Smart<span>Attend</span></strong>
+                                    <small>Attendance Made Smart</small>
+                                </div>
+                                <div class="laptop-base"></div>
+                            </div>
+                        </div>
+
+                        <div class="about-text">
+                            <h3>About SmartAttend</h3>
+                            <p>
+                                SmartAttend is a web-based attendance management system
+                                that helps faculty to record, manage and analyze student
+                                attendance efficiently and accurately.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="features-title"><span>Key Features</span></div>
+
+                    <div class="features-grid">
+
+                        <div class="feature f-teal">
+                            <div class="feature-icon">☑</div>
+                            <h4>Mark Attendance</h4>
+                            <p>Easily record and update student attendance.</p>
+                        </div>
+
+                        <div class="feature f-purple">
+                            <div class="feature-icon">♙</div>
+                            <h4>Manage Students</h4>
+                            <p>View and maintain student information.</p>
+                        </div>
+
+                        <div class="feature f-blue">
+                            <div class="feature-icon">▥</div>
+                            <h4>View Reports</h4>
+                            <p>Analyze attendance with detailed reports and insights.</p>
+                        </div>
+
+                        <div class="feature f-yellow">
+                            <div class="feature-icon">▦</div>
+                            <h4>Manage Timetable</h4>
+                            <p>View and organize class timetables section-wise.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

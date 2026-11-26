@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttend | Reports</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="attendence.css">
+    <link rel="stylesheet" href="report.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js" defer></script>
+
+    <script src="teacher.js" defer></script>
+    <script src="report.js" defer></script>
+</head>
+
+<body class="reports-body">
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="cap-logo">🎓</div>
+            <h1>Smart<span>Attend</span></h1>
+            <p>Attendance Made Smart</p>
+        </div>
+
+        <nav class="navigation">
+            <a class="nav-link" href="dashboard.html"><span>⌂</span>Dashboard</a>
+            <a class="nav-link" href="attendence.html"><span>☑</span>Attendance</a>
+            <a class="nav-link" href="student.html"><span>♙</span>Students Info</a>
+            <a class="nav-link" href="timetable.html"><span>▦</span>Timetable</a>
+            <a class="nav-link active" href="report.html"><span>▥</span>Reports</a>
+            <a class="nav-link" href="setting.html"><span>⚙</span>Settings</a>
+            <a class="nav-link logout-link" href="logout.html"><span>⇥</span>Logout</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-cap">🎓</div>
+            <p>Track. Manage.<br>Achieve.</p>
+        </div>
+
+        <div class="wave wave-one"></div>
+        <div class="wave wave-two"></div>
+
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle"
+                type="button" aria-label="Toggle menu">☰</button>
+
+            <div class="top-profile">
+
+                <div class="notification">
+                    ♧<span>2</span>
+                </div>
+
+                <div class="profile-dropdown">
+
+                    <button class="profile-button"
+                        id="profileButton"
+                        type="button"
+                        aria-expanded="false">
+
+                        <span class="avatar" id="profileAvatar">T</span>
+
+                        <span class="profile-name">
+                            <strong id="profileName">Loading...</strong>
+                        </span>
+
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu">
+                        <h4>Faculty Details</h4>
+                        <p>SmartAttend Faculty Account</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </header>
+
+        <section class="page-content reports-page">
+
+            <div class="page-title">
+                <div class="title-icon">▥</div>
+                <div>
+                    <h2>Reports</h2>
+                    <p>Student-wise weekly attendance report</p>
+                </div>
+            </div>
+
+            <section class="report-filter-card">
+
+                <div class="report-filter-field">
+                    <label for="semesterFilter">Semester</label>
+                    <select id="semesterFilter">
+                        <option value="V">V Semester</option>
+                    </select>
+                </div>
+
+                <div class="report-filter-field">
+                    <label for="sectionFilter">Section</label>
+                    <select id="sectionFilter">
+                        <option value="A">A</option>
+                    </select>
+                </div>
+
+                <div class="report-filter-field">
+                    <label for="fromDate">From Date</label>
+                    <input type="date" id="fromDate" value="2026-11-16">
+                </div>
+
+                <div class="report-filter-field">
+                    <label for="toDate">To Date</label>
+                    <input type="date" id="toDate" value="2026-11-21">
+                </div>
+
+                <button type="button" class="generate-btn" id="generateReport">
+                    ▥ &nbsp; Generate Report
+                </button>
+
+            </section>
+
+            <section class="report-summary">
+
+                <div class="summary-card summary-blue">
+                    <div class="summary-icon">♟</div>
+                    <div>
+                        <p>Total Students</p>
+                        <h3 id="totalStudents">70</h3>
+                    </div>
+                </div>
+
+                <div class="summary-card summary-purple">
+                    <div class="summary-icon">▦</div>
+                    <div>
+                        <p>Total Classes</p>
+                        <h3 id="totalClasses">30</h3>
+                        <span class="summary-subtext">per student / week</span>
+                    </div>
+                </div>
+
+                <div class="summary-card summary-green">
+                    <div class="summary-icon">✓</div>
+                    <div>
+                        <p>Overall Attendance</p>
+                        <h3 id="overallAttendance">—</h3>
+                    </div>
+                </div>
+
+            </section>
+
+            <div class="report-downloads">
+
+                <button type="button" class="download-excel" id="downloadExcel">
+                    <span class="download-icon">📊</span> Download Excel
+                </button>
+
+                <button type="button" class="download-pdf" id="downloadPDF">
+                    <span class="download-icon">📄</span> Download PDF
+                </button>
+
+            </div>
+
+            <p class="report-message" id="reportMessage"
+                role="status" aria-live="polite"></p>
+
+            <div class="report-tabs" role="tablist"
+                aria-label="Attendance report views">
+
+                <button type="button"
+                    class="report-tab active"
+                    data-tab="studentTab"
+                    role="tab"
+                    aria-selected="true">
+
+                    ♟ &nbsp; Student-wise Attendance
+
+                </button>
+
+                <button type="button"
+                    class="report-tab"
+                    data-tab="subjectTab"
+                    role="tab"
+                    aria-selected="false">
+
+                    ▤ &nbsp; Subject-wise Attendance
+
+                </button>
+
+            </div>
+
+            <section class="report-tab-content active"
+                id="studentTab" role="tabpanel">
+
+                <div class="report-table-card" id="studentListCard">
+
+                    <div class="report-section-heading">
+                        <div>
+                            <h3>Student-wise Attendance</h3>
+                            <p>Weekly attendance details of all 70 students</p>
+                        </div>
+
+                        <span class="student-total">70 Students</span>
+                    </div>
+
+                    <div class="report-table-scroll">
+
+                        <table class="report-table">
+
+                            <thead>
+                                <tr>
+                                    <th>USN</th>
+                                    <th>Student Name</th>
+                                    <th>Total Attended</th>
+                                    <th>Total Missed</th>
+                                    <th>Attendance (%)</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentReportBody"></tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+
+                <div class="student-detail-card"
+                    id="studentDetailCard" hidden>
+
+                    <div class="detail-top-row">
+
+                        <div>
+                            <h3 id="detailStudentName">
+                                Student Subject Details
+                            </h3>
+
+                            <p id="detailStudentUSN"></p>
+                        </div>
+
+                        <button type="button"
+                            class="back-button"
+                            id="backToStudents">
+
+                            ← Back to Student List
+
+                        </button>
+
+                    </div>
+
+                    <div class="report-table-scroll">
+
+                        <table class="report-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Total Classes</th>
+                                    <th>Attended</th>
+                                    <th>Missed</th>
+                                    <th>Attendance (%)</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentSubjectBody"></tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="report-tab-content"
+                id="subjectTab" role="tabpanel">
+
+                <div class="report-table-card">
+
+                    <div class="report-section-heading">
+                        <div>
+                            <h3>Student-wise Subject Attendance</h3>
+                            <p>
+                                Each student's attendance is listed separately for every subject
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="report-table-scroll">
+
+                        <table class="report-table subject-detail-table">
+
+                            <thead>
+                                <tr>
+                                    <th>USN</th>
+                                    <th>Student Name</th>
+                                    <th>Batch</th>
+                                    <th>Subject</th>
+                                    <th>Total Classes</th>
+                                    <th>Attended</th>
+                                    <th>Missed</th>
+                                    <th>Attendance (%)</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="subjectReportBody"></tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+
+                <div class="lab-note">
+                    <strong>Lab Attendance:</strong>
+                    Friday and Saturday lab periods are shown for each student's A1 or A2 batch.
+                    Regular subjects are common to all 70 students.
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+</body>
+</html>

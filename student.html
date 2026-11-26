@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartAttend | Student Information</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="attendence.css">
+    <link rel="stylesheet" href="student.css">
+
+    <script src="student.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="cap-logo">🎓</div>
+            <h1>Smart<span>Attend</span></h1>
+            <p>Attendance Made Smart</p>
+        </div>
+
+        <nav class="navigation">
+
+            <a class="nav-link" href="dashboard.html">
+                <span>⌂</span>Dashboard
+            </a>
+
+            <a class="nav-link" href="attendence.html">
+                <span>☑</span>Attendance
+            </a>
+
+            <a class="nav-link active" href="student.html">
+                <span>♙</span>Students Info
+            </a>
+
+            <a class="nav-link" href="timetable.html">
+                <span>▦</span>Timetable
+            </a>
+
+            <a class="nav-link" href="report.html">
+                <span>▥</span>Reports
+            </a>
+
+            <a class="nav-link" href="setting.html">
+                <span>⚙</span>Settings
+            </a>
+
+            <a class="nav-link logout-link" href="logout.html">
+                <span>⇥</span>Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-cap">🎓</div>
+            <p>Track. Manage.<br>Achieve.</p>
+        </div>
+
+        <div class="wave wave-one"></div>
+        <div class="wave wave-two"></div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle menu">
+                ☰
+            </button>
+
+            <div class="top-profile">
+
+                <div class="notification">
+                    ♧
+                    <span>2</span>
+                </div>
+
+                <div class="profile-dropdown">
+
+                    <button
+                        class="profile-button"
+                        id="profileButton"
+                        type="button">
+
+                        <span class="avatar" id="profileAvatar">SA</span>
+
+                        <span class="profile-name">
+                            <strong id="profileName">Teacher</strong>
+                        </span>
+
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu">
+                        <h4>Faculty Details</h4>
+                        <p id="profileEmail">SmartAttend Faculty Account</p>
+                        <p id="profileSubject"></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- PAGE TITLE -->
+            <div class="page-title">
+
+                <div class="title-icon">♙</div>
+
+                <div>
+                    <h2>Student Information</h2>
+                    <p>View and manage student details</p>
+                </div>
+
+            </div>
+
+            <!-- SEARCH AND FILTER SECTION -->
+            <section class="filter-card student-filter-card">
+
+                <div class="filter-field">
+
+                    <label for="studentSearch">
+                        ⌕ &nbsp; Search Student
+                    </label>
+
+                    <input
+                        type="search"
+                        id="studentSearch"
+                        placeholder="Search by USN or Student Name"
+                        autocomplete="off">
+
+                </div>
+
+                <div class="filter-field">
+
+                    <label for="semesterFilter">
+                        Semester
+                    </label>
+
+                    <select id="semesterFilter">
+
+                        <option value="all">All Semesters</option>
+                        <option value="V" selected>V Semester</option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-field">
+
+                    <label for="batchFilter">
+                        Lab Batch
+                    </label>
+
+                    <select id="batchFilter">
+
+                        <option value="all">All Batches</option>
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+
+                    </select>
+
+                </div>
+
+            </section>
+
+            <!-- STUDENT DETAILS HEADING -->
+            <section class="student-heading-card">
+
+                <div class="student-heading-text">
+
+                    <h3>Student Details</h3>
+
+                    <p>
+                        V Semester | Electronics and Communication Engineering
+                    </p>
+
+                </div>
+
+                <div class="student-count">
+
+                    <span id="studentCount">0</span>
+                    <small>Students</small>
+
+                </div>
+
+            </section>
+
+            <!-- STUDENT TABLE -->
+            <section class="student-table-card">
+
+                <div class="table-wrapper">
+
+                    <table class="student-table">
+
+                        <thead>
+                            <tr>
+                                <th>USN</th>
+                                <th>Student Name</th>
+                                <th>Dept - ECE</th>
+                                <th>Email / Phone No.</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTableBody">
+                            <!-- Student records loaded using student.js -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="no-results" id="noResults">
+                    No students found
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

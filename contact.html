@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartAttend | Contact Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .contact-content {
+      max-width: 950px;
+      margin: 35px auto;
+      padding: 0 22px 50px;
+    }
+
+    .contact-banner {
+      background: linear-gradient(120deg, #071b3a, #087e9c);
+      padding: 35px 25px;
+      color: white;
+      text-align: center;
+      border-radius: 18px;
+    }
+
+    .contact-banner h2 {
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .contact-banner h2 span {
+      color: #54e5df;
+    }
+
+    .contact-banner p {
+      color: #e5f7ff;
+      line-height: 1.7;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .contact-card {
+      background: white;
+      padding: 28px 20px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 22px rgba(8, 35, 65, 0.10);
+      border-bottom: 4px solid #16b9c2;
+    }
+
+    .contact-icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .contact-card h3 {
+      color: #092b52;
+      margin-bottom: 10px;
+    }
+
+    .contact-card p,
+    .contact-card a {
+      color: #526477;
+      font-size: 15px;
+      line-height: 1.8;
+      text-decoration: none;
+    }
+
+    .contact-card a.phone-number {
+      color: #078da9;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .contact-card a.phone-number:hover {
+      color: #092b52;
+      text-decoration: underline;
+    }
+
+    .contact-footer {
+      background: #eafaff;
+      margin-top: 24px;
+      padding: 22px;
+      text-align: center;
+      border-radius: 15px;
+      color: #092b52;
+    }
+
+    .contact-footer strong {
+      color: #078da9;
+    }
+
+    @media (max-width: 650px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-banner h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a class="college-brand" href="./index.html">
+    <img src="college-logo.png" alt="College logo">
+    <span class="college-name">
+      <strong>S. G. Balekundri</strong>
+      <strong>Institute of Technology</strong>
+      <small>Belagavi</small>
+    </span>
+  </a>
+
+  <a class="smart-logo" href="./index.html">
+    <span class="grad-cap">🎓</span>
+    <span>
+      <strong>Smart<span>Attend</span></strong>
+      <small>Attendance Made Smart</small>
+    </span>
+  </a>
+
+  <nav class="nav-links">
+    <a href="./index.html">Home</a>
+    <a href="./features.html">Explore Features</a>
+    <a href="./howitworks.html">How It Works</a>
+    <a href="./about.html">About</a>
+    <a class="active" href="./contact.html">Contact</a>
+  </nav>
+
+  <div class="nav-buttons">
+    <a class="login-btn" href="./login.html">♟ Login</a>
+    <a class="signup-btn" href="./signup.html">♟ Sign Up</a>
+  </div>
+</header>
+
+<main class="features-page">
+
+  <section class="page-heading">
+    <div class="heading-label"><i></i> GET IN TOUCH <i></i></div>
+    <h1>Contact <span>Us</span></h1>
+    <p>We are happy to connect with you!</p>
+  </section>
+
+  <section class="contact-content">
+
+    <div class="contact-banner">
+      <h2>Let's <span>Connect</span></h2>
+      <p>
+        For information about SmartAttend and our institution,
+        please use the contact details below.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+
+      <article class="contact-card">
+        <div class="contact-icon">📍</div>
+        <h3>Our College</h3>
+        <p>
+          S. G. Balekundri Institute of Technology<br>
+          Belagavi, Karnataka, India
+        </p>
+      </article>
+
+      <article class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h3>Phone Number</h3>
+        <a class="phone-number" href="tel:08312407172">
+          0831 240 7172
+        </a>
+        <p>Tap the number to call.</p>
+      </article>
+
+    </div>
+
+    <div class="contact-footer">
+      <h3>SmartAttend Project</h3>
+      <p>RFID-Based Smart Classroom Attendance Management System</p>
+      <strong>Attendance Made Smart.</strong>
+    </div>
+
+  </section>
+
+</main>
+
+</body>
+</html>

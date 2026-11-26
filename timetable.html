@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartAttend | Timetable</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Shared sidebar and topbar styles -->
+    <link rel="stylesheet" href="attendence.css">
+
+    <!-- Timetable-only styles -->
+    <link rel="stylesheet" href="timetable.css">
+
+    <script src="timetable.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="cap-logo">🎓</div>
+
+            <h1>Smart<span>Attend</span></h1>
+
+            <p>Attendance Made Smart</p>
+
+        </div>
+
+        <nav class="navigation">
+
+            <a class="nav-link" href="dashboard.html"><span>⌂</span>Dashboard</a>
+
+            <a class="nav-link" href="attendence.html"><span>☑</span>Attendance</a>
+
+            <a class="nav-link" href="student.html"><span>♙</span>Students Info</a>
+
+            <a class="nav-link active" href="timetable.html"><span>▦</span>Timetable</a>
+
+            <a class="nav-link" href="report.html"><span>▥</span>Reports</a>
+
+            <a class="nav-link" href="setting.html"><span>⚙</span>Settings</a>
+
+            <a class="nav-link logout-link" href="logout.html"><span>⇥</span>Logout</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="footer-cap">🎓</div>
+
+            <p>Track. Manage.<br>Achieve.</p>
+
+        </div>
+
+        <div class="wave wave-one"></div>
+
+        <div class="wave wave-two"></div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+
+            <button class="menu-toggle" id="menuToggle"
+                    type="button" aria-label="Toggle menu">☰</button>
+
+
+            <div class="top-profile">
+
+
+                <div class="notification">
+
+                    ♧
+
+                    <span>2</span>
+
+                </div>
+
+
+                <div class="profile-dropdown">
+
+                    <button class="profile-button" id="profileButton" type="button">
+
+                        <span class="avatar" id="profileAvatar">SA</span>
+
+                        <span class="profile-name">
+
+                            <strong id="profileName">Teacher</strong>
+
+                        </span>
+
+                        <span class="dropdown-arrow">⌄</span>
+
+                    </button>
+
+
+                    <div class="profile-menu" id="profileMenu">
+
+                        <h4>Faculty Details</h4>
+
+                        <p id="profileEmail">SmartAttend Faculty Account</p>
+
+                        <p id="profileSubject"></p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </header>
+
+
+        <!-- TIMETABLE CONTENT -->
+        <section class="timetable-page">
+
+
+            <!-- TITLE -->
+            <div class="page-title">
+
+                <div class="title-icon">▦</div>
+
+                <div>
+
+                    <h2>Timetable</h2>
+
+                    <p>View class schedule and subject details</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FILTERS -->
+            <section class="timetable-filter-card">
+
+
+                <div class="filter-field">
+
+                    <label for="semesterSelect">♧ &nbsp; Semester</label>
+
+                    <select id="semesterSelect">
+
+                        <option value="V">V Semester</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-field">
+
+                    <label for="sectionSelect">♙ &nbsp; Section</label>
+
+                    <select id="sectionSelect">
+
+                        <option value="A" selected>A</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-field">
+
+                    <label for="daySelect">▦ &nbsp; Day</label>
+
+                    <select id="daySelect">
+
+                        <option value="all">All Days</option>
+
+                        <option value="Monday">Monday</option>
+
+                        <option value="Tuesday">Tuesday</option>
+
+                        <option value="Wednesday">Wednesday</option>
+
+                        <option value="Thursday">Thursday</option>
+
+                        <option value="Friday">Friday</option>
+
+                        <option value="Saturday">Saturday</option>
+
+                    </select>
+
+                </div>
+
+
+                <button class="subject-details-button viewDetails" id="viewDetails" type="button">
+
+                    ♧ &nbsp; View Subject Details
+
+                </button>
+
+
+            </section>
+
+
+            <!-- TIMETABLE -->
+            <section class="timetable-card">
+
+                <div class="timetable-scroll">
+
+
+                    <div class="timetable-grid">
+
+
+                        <!-- HEADER -->
+
+                        <div class="grid-cell header-cell">Day/Hour</div>
+
+                        <div class="grid-cell header-cell">10:00 am –<br>10:55 am</div>
+
+                        <div class="grid-cell header-cell">10:55 am –<br>11:50 am</div>
+
+                        <div class="grid-cell break-column short-break">
+
+                            <div class="break-content">
+
+                                <span class="break-icon">☕</span>
+
+                                <strong>Short<br>Break</strong>
+
+                                <small>11:50 am –<br>12:10 pm</small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="grid-cell header-cell">12:10 pm –<br>01:05 pm</div>
+
+                        <div class="grid-cell header-cell">01:05 pm –<br>02:00 pm</div>
+
+                        <div class="grid-cell break-column lunch-break">
+
+                            <div class="break-content">
+
+                                <span class="break-icon">🍴</span>
+
+                                <strong>Lunch<br>Break</strong>
+
+                                <small>02:00 pm –<br>03:10 pm</small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="grid-cell header-cell">03:10 pm –<br>04:05 pm</div>
+
+                        <div class="grid-cell header-cell">04:05 pm –<br>05:00 pm</div>
+
+
+                        <!-- MONDAY -->
+
+                        <div class="grid-cell day-name" data-day="Monday">Monday</div>
+
+                        <div class="grid-cell subject-box blue" data-day="Monday">SST</div>
+
+                        <div class="grid-cell subject-box purple" data-day="Monday">DSP</div>
+
+                        <div class="grid-cell subject-box green" data-day="Monday">ENS</div>
+
+                        <div class="grid-cell subject-box yellow" data-day="Monday">DC</div>
+
+                        <div class="grid-cell subject-box pink" data-day="Monday">RMIPR</div>
+
+                        <div class="grid-cell subject-box cyan" data-day="Monday">NSS/PE/YOGA</div>
+
+
+                        <!-- TUESDAY -->
+
+                        <div class="grid-cell day-name" data-day="Tuesday">Tuesday</div>
+
+                        <div class="grid-cell subject-box green" data-day="Tuesday">ENS</div>
+
+                        <div class="grid-cell subject-box yellow" data-day="Tuesday">DC</div>
+
+                        <div class="grid-cell subject-box cyan" data-day="Tuesday">SATCOM</div>
+
+                        <div class="grid-cell subject-box pink" data-day="Tuesday">RMIPR</div>
+
+                        <div class="grid-cell subject-box blue" data-day="Tuesday">ADD ON<br>COURSE</div>
+
+                        <div class="grid-cell subject-box empty" data-day="Tuesday">–</div>
+
+
+                        <!-- WEDNESDAY -->
+
+                        <div class="grid-cell day-name" data-day="Wednesday">Wednesday</div>
+
+                        <div class="grid-cell subject-box purple" data-day="Wednesday">DSP</div>
+
+                        <div class="grid-cell subject-box purple" data-day="Wednesday">ME</div>
+
+                        <div class="grid-cell subject-box cyan" data-day="Wednesday">SATCOM</div>
+
+                        <div class="grid-cell subject-box yellow" data-day="Wednesday">DC</div>
+
+                        <div class="grid-cell subject-box green" data-day="Wednesday">Mini<br>Project</div>
+
+                        <div class="grid-cell subject-box empty" data-day="Wednesday">–</div>
+
+
+                        <!-- THURSDAY -->
+
+                        <div class="grid-cell day-name" data-day="Thursday">Thursday</div>
+
+                        <div class="grid-cell subject-box yellow" data-day="Thursday">DC</div>
+
+                        <div class="grid-cell subject-box cyan" data-day="Thursday">SATCOM</div>
+
+                        <div class="grid-cell subject-box purple" data-day="Thursday">DSP</div>
+
+                        <div class="grid-cell subject-box purple" data-day="Thursday">ME</div>
+
+                        <div class="grid-cell subject-box blue" data-day="Thursday">T/P</div>
+
+                        <div class="grid-cell subject-box empty" data-day="Thursday">–</div>
+
+
+                        <!-- FRIDAY -->
+
+                        <div class="grid-cell day-name" data-day="Friday">Friday</div>
+
+                        <div class="grid-cell subject-box purple" data-day="Friday">DSP</div>
+
+                        <div class="grid-cell subject-box pink" data-day="Friday">RMIPR</div>
+
+                        <div class="grid-cell subject-box pink lab-box" data-day="Friday">
+
+                            DC LAB<br><small>(Batch-A1)</small><br>
+
+                            DSP LAB<br><small>(Batch-A2)</small>
+
+                        </div>
+
+                        <div class="grid-cell subject-box pink" data-day="Friday">DC LAB<br>(Continued)</div>
+
+                        <div class="grid-cell subject-box purple" data-day="Friday">ME</div>
+
+                        <div class="grid-cell subject-box empty" data-day="Friday">–</div>
+
+
+                        <!-- SATURDAY -->
+
+                        <div class="grid-cell day-name" data-day="Saturday">Saturday</div>
+
+                        <div class="grid-cell subject-box pink lab-box" data-day="Saturday">
+
+                            DSP LAB<br><small>(Batch-A1)</small><br>
+
+                            DC LAB<br><small>(Batch-A2)</small>
+
+                        </div>
+
+                        <div class="grid-cell subject-box pink" data-day="Saturday">LAB<br>(Continued)</div>
+
+                        <div class="grid-cell subject-box green" data-day="Saturday">ENS</div>
+
+                        <div class="grid-cell subject-box purple" data-day="Saturday">ME</div>
+
+                        <div class="grid-cell subject-box empty" data-day="Saturday">–</div>
+
+                        <div class="grid-cell subject-box empty" data-day="Saturday">–</div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- SUBJECT DETAILS POPUP -->
+
+<div class="modal-overlay" id="subjectModal">
+
+    <div class="subject-modal">
+
+        <button class="modal-close" id="closeModal" type="button">×</button>
+
+        <h2>Subject Details</h2>
+
+        <p class="modal-subtitle">V Semester – Section A</p>
+
+
+        <div class="subject-list">
+
+            <div>
+                <strong>SST</strong>
+                <span>Subject details not supplied</span>
+            </div>
+
+            <div>
+                <strong>DSP</strong>
+                <span>Subject details not supplied</span>
+            </div>
+
+            <div>
+                <strong>ENS</strong>
+                <span>Subject details not supplied</span>
+            </div>
+
+            <div>
+                <strong>DC</strong>
+                <span>Subject details not supplied</span>
+            </div>
+
+            <div>
+                <strong>SATCOM</strong>
+                <span>Subject details not supplied</span>
+            </div>
+
+            <div>
+                <strong>RMIPR</strong>
+                <span>Subject details not supplied</span>
+            </div>
+
+            <div>
+                <strong>ME</strong>
+                <span>Subject details not supplied</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>

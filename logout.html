@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartAttend | Logout</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="logout.css">
+    <script src="logout.js" defer></script>
+</head>
+
+<body>
+
+<main class="logout-page">
+
+    <div class="wave wave-one"></div>
+    <div class="wave wave-two"></div>
+
+    <!-- STEP 1: CONFIRM -->
+    <section class="logout-card" id="confirmView">
+
+        <div class="logo">🎓</div>
+
+        <h1 class="brand">Smart<span>Attend</span></h1>
+        <p class="tagline">Attendance Made Smart</p>
+
+        <div class="user-box">
+            <span class="user-avatar" id="userAvatar">T</span>
+
+            <div>
+                <strong id="userName">Loading faculty details...</strong>
+                <small>Faculty</small>
+            </div>
+        </div>
+
+        <h2>Ready to leave?</h2>
+
+        <p class="message">
+            You are about to log out of your SmartAttend account.
+            Please make sure your attendance has been saved.
+        </p>
+
+        <div class="buttons">
+
+            <a class="btn btn-stay" href="dashboard.html">
+                ← Stay Logged In
+            </a>
+
+            <button type="button" class="btn btn-logout" id="logoutBtn">
+                ⇥ &nbsp;Yes, Logout
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- STEP 2: LOGGED OUT -->
+    <section class="logout-card" id="doneView" hidden>
+
+        <div class="success-icon">✓</div>
+
+        <h2>Logged out successfully</h2>
+
+        <p class="message">
+            Thank you, <strong id="doneName">Teacher</strong>.
+            Your session has ended safely.
+        </p>
+
+        <p class="redirect-text">
+            Going to the login page in
+            <strong id="countdown">5</strong> seconds…
+        </p>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="buttons single">
+            <a class="btn btn-logout" id="loginAgain" href="login.html">
+                Login Again
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

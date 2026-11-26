@@ -1,0 +1,599 @@
+
+/* =========================================
+   SMARTATTEND - STUDENT INFORMATION
+   Uses the Attendance page's shared theme
+   ========================================= */
+
+/* PAGE CONTENT */
+.page-content {
+    width: 100%;
+    min-width: 0;
+}
+
+/* FILTER CARD */
+.student-filter-card {
+    width: 100%;
+    min-height: 108px !important;
+    height: auto !important;
+    padding: 15px 18px 18px !important;
+    margin: 0 0 18px !important;
+
+    display: grid !important;
+    grid-template-columns: 1.15fr 1.15fr 1.15fr;
+    align-items: end;
+    gap: 18px;
+    overflow: visible !important;
+}
+
+/* FILTER FIELDS */
+.student-filter-card .filter-field {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+}
+
+.student-filter-card .filter-field label {
+    display: block;
+    color: #0b2855;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.student-filter-card input,
+.student-filter-card select {
+    display: block;
+    width: 100%;
+    height: 43px;
+    min-height: 43px;
+    padding: 0 12px;
+    border: 1px solid #d5e1f0;
+    border-radius: 9px;
+    background: #fbfdff;
+    color: #102c55;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    outline: none;
+}
+
+.student-filter-card input:focus,
+.student-filter-card select:focus {
+    border-color: #09b8c5;
+    box-shadow: 0 0 0 2px rgba(9, 184, 197, 0.1);
+}
+
+/* STUDENT HEADING CARD */
+.student-heading-card {
+    width: 100%;
+    min-height: 88px;
+    height: auto;
+    margin: 0 0 12px;
+    padding: 14px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: #ffffff;
+    border: 1px solid #dce8f5;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(15, 42, 80, 0.04);
+}
+
+.student-heading-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.student-heading-text h3 {
+    margin: 0;
+    color: #0b2855;
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.student-heading-text p {
+    margin: 0;
+    color: #7185a5;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* STUDENT COUNT */
+.student-count {
+    flex: 0 0 78px;
+    min-height: 68px;
+    padding: 8px 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+
+    background: #ddf7f9;
+    border-radius: 12px;
+}
+
+.student-count span {
+    color: #0796a5;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.student-count small {
+    color: #078b98;
+    font-size: 10px;
+}
+
+/* STUDENT TABLE CARD */
+.student-table-card {
+    display: block !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    margin: 0;
+    padding: 12px;
+
+    background: #ffffff;
+    border: 1px solid #dce8f5;
+    border-radius: 18px;
+
+    overflow: visible !important;
+}
+
+/* TABLE WRAPPER */
+.student-table-card .table-wrapper {
+    display: block !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    overflow-x: auto;
+    overflow-y: visible !important;
+
+    border-radius: 12px;
+}
+
+/* TABLE */
+.student-table-card .student-table {
+    display: table !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    width: 100%;
+    min-width: 650px;
+    height: auto !important;
+
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+/* TABLE HEADER */
+.student-table-card .student-table thead {
+    display: table-header-group !important;
+}
+
+.student-table-card .student-table thead tr {
+    display: table-row !important;
+    background: #0b2855 !important;
+}
+
+.student-table-card .student-table th {
+    display: table-cell !important;
+    padding: 15px 14px;
+
+    background: #0b2855 !important;
+    color: #ffffff !important;
+
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: none;
+}
+
+/* TABLE BODY - KEEP ALL ROWS VISIBLE */
+.student-table-card .student-table tbody {
+    display: table-row-group !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.student-table-card .student-table tbody tr {
+    display: table-row !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: 58px !important;
+}
+
+.student-table-card .student-table td {
+    display: table-cell !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    padding: 13px 14px;
+    text-align: center;
+
+    color: #0b2855;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+
+    border: none;
+    border-bottom: 1px solid #edf3fa;
+}
+
+/* ALTERNATING BLUE ROWS */
+.student-table-card .student-table tbody tr:nth-child(odd) {
+    background: #f5faff !important;
+}
+
+.student-table-card .student-table tbody tr:nth-child(even) {
+    background: #e1efff !important;
+}
+
+/* USN */
+.student-table-card .student-table td:first-child {
+    font-weight: 700;
+}
+
+/* STUDENT NAME */
+.student-table-card .student-table td:nth-child(2) {
+    font-weight: 600;
+}
+
+/* EMAIL AND PHONE IN ONE CELL */
+.contact-details {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 180px;
+}
+
+.contact-email {
+    color: #078f9d;
+    font-size: 11px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.contact-phone {
+    color: #0b2855;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* HOVER */
+.student-table-card .student-table tbody tr:hover {
+    background: #d4e8ff !important;
+}
+
+/* NO RESULTS */
+.student-table-card .no-results {
+    display: none;
+    text-align: center;
+    padding: 25px;
+    color: #7185a5;
+    font-size: 13px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .student-filter-card {
+        gap: 12px;
+    }
+
+    .student-heading-card {
+        padding: 14px 16px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    .student-filter-card {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        min-height: 0 !important;
+    }
+
+    .student-heading-card {
+        min-height: 82px;
+        padding: 12px;
+    }
+
+    .student-heading-text h3 {
+        font-size: 14px;
+    }
+
+    .student-heading-text p {
+        font-size: 10px;
+    }
+
+    .student-count {
+        flex-basis: 65px;
+        min-height: 60px;
+    }
+
+    .student-table-card {
+        padding: 9px;
+    }
+}
+
+/* =========================================
+   FINAL STUDENT PAGE ALIGNMENT FIX
+   ========================================= */
+
+/* Allow the page to scroll vertically */
+html,
+body {
+    min-height: 100%;
+    height: auto;
+}
+
+body {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.app {
+    min-height: 100vh;
+    height: auto;
+    align-items: stretch;
+}
+
+/* Main content should scroll independently */
+.main-area {
+    min-width: 0;
+    min-height: 100vh;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Keep page sections in normal document flow */
+.page-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    height: auto;
+    min-height: 0;
+    padding-bottom: 35px;
+    overflow: visible;
+}
+
+/* Search, semester and batch card */
+.student-filter-card {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+    height: auto !important;
+    min-height: 120px !important;
+
+    padding: 17px 20px 20px !important;
+    margin: 0 !important;
+
+    gap: 20px;
+    align-items: end;
+
+    overflow: visible !important;
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+/* Keep labels and input boxes together */
+.student-filter-card .filter-field {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+}
+
+.student-filter-card .filter-field label {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.student-filter-card .filter-field input,
+.student-filter-card .filter-field select {
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    box-sizing: border-box;
+}
+
+/* Student details card must start below filters */
+.student-heading-card {
+    position: relative !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 88px;
+
+    margin: 0 !important;
+    padding: 14px 22px;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+    z-index: 0;
+}
+
+/* Keep student title and description aligned */
+.student-heading-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+}
+
+.student-heading-text h3,
+.student-heading-text p {
+    margin: 0;
+}
+
+/* Table should appear below the heading card */
+.student-table-card {
+    position: relative !important;
+    display: block !important;
+
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 12px;
+
+    overflow: visible !important;
+    box-sizing: border-box;
+}
+
+/* Allow horizontal scrolling only if needed */
+.student-table-card .table-wrapper {
+    width: 100%;
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: auto;
+    overflow-y: visible !important;
+}
+
+/* Make all student rows visible in normal page flow */
+.student-table-card .student-table tbody {
+    display: table-row-group !important;
+}
+
+.student-table-card .student-table tbody tr {
+    display: table-row !important;
+    height: 58px;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    .main-area {
+        height: 100vh;
+        overflow-y: auto;
+    }
+
+    .page-content {
+        gap: 14px;
+    }
+
+    .student-filter-card {
+        grid-template-columns: 1fr;
+        min-height: 0 !important;
+        gap: 14px;
+    }
+
+    .student-heading-card {
+        min-height: 82px;
+        padding: 12px;
+    }
+
+    .student-table-card {
+        padding: 8px;
+    }
+}
+
+/* =========================================
+   STUDENT PAGE - ATTENDANCE STYLE BOLD FONT
+   ========================================= */
+
+/* PAGE TITLE */
+.page-title h2 {
+    font-weight: 800 !important;
+}
+
+/* FILTER LABELS */
+.student-filter-card .filter-field label {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #0b2855 !important;
+}
+
+/* FILTER INPUT TEXT */
+.student-filter-card input,
+.student-filter-card select {
+    font-weight: 500 !important;
+    font-size: 13px !important;
+}
+
+/* STUDENT DETAILS HEADING */
+.student-heading-text h3 {
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    color: #0b2855 !important;
+}
+
+/* SEMESTER DESCRIPTION */
+.student-heading-text p {
+    font-weight: 500 !important;
+}
+
+/* STUDENT COUNT */
+.student-count span {
+    font-weight: 800 !important;
+}
+
+/* TABLE HEADINGS */
+.student-table-card .student-table th {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+}
+
+/* TABLE CONTENT */
+.student-table-card .student-table td {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #0b2855 !important;
+}
+
+/* USN */
+.student-table-card .student-table td:nth-child(1) {
+    font-weight: 800 !important;
+}
+
+/* STUDENT NAME */
+.student-table-card .student-table td:nth-child(2) {
+    font-weight: 700 !important;
+}
+
+/* DEPARTMENT */
+.student-table-card .student-table td:nth-child(3) {
+    font-weight: 700 !important;
+}
+
+/* EMAIL */
+.student-table-card .contact-email {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+
+/* PHONE NUMBER */
+.student-table-card .contact-phone {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+

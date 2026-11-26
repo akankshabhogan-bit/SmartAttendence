@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttend | Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+
+    <script src="auth.js" defer></script>
+</head>
+
+<body class="auth-page">
+
+    <header class="navbar">
+
+        <a class="college-brand" href="index.html">
+            <img src="college-logo.png" alt="College logo">
+
+            <span class="college-name">
+                <strong>S. G. Balekundri</strong>
+                <strong>Institute of Technology</strong>
+                <small>Belagavi</small>
+            </span>
+        </a>
+
+        <a class="smart-logo" href="index.html">
+            <span class="grad-cap">🎓</span>
+            <span>
+                <strong>Smart<span>Attend</span></strong>
+                <small>Attendance Made Smart</small>
+            </span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="features.html">Explore Features</a>
+            <a href="howitworks.html">How It Works</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a class="login-btn" href="login.html">♟ Login</a>
+            <a class="signup-btn" href="signup.html">♟ Sign Up</a>
+        </div>
+
+    </header>
+
+    <main class="login-main">
+
+        <section class="login-welcome">
+
+            <h1>Welcome to<br><span>SmartAttend</span></h1>
+
+            <div class="welcome-line"></div>
+
+            <p>
+                Smart Attendance for Smarter Classrooms.
+                Login to access your dashboard and manage classroom activities.
+            </p>
+
+            <ul>
+                <li>✓ &nbsp; RFID-Based Attendance Tracking</li>
+                <li>✓ &nbsp; Real-Time Attendance Monitoring</li>
+                <li>✓ &nbsp; Secure Teacher &amp; Student Access</li>
+            </ul>
+
+        </section>
+
+        <section class="auth-card">
+
+            <div class="login-icon">
+                <span>👤</span><span>🎓</span>
+            </div>
+
+            <div class="auth-heading">
+                <h1>Login to Your Account</h1>
+                <p>Access your SmartAttend account</p>
+            </div>
+
+            <form id="loginForm">
+
+                <input type="hidden" id="role" value="teacher">
+
+                <div class="role-tabs">
+
+                    <button type="button" class="role-tab active" data-role="teacher">
+                        ♟ Teacher
+                    </button>
+
+                    <button type="button" class="role-tab" data-role="student">
+                        🎓 Student
+                    </button>
+
+                </div>
+
+                <label for="userId" id="userIdLabel">Teacher ID</label>
+
+                <input
+                    type="text"
+                    id="userId"
+                    placeholder="Enter your Teacher ID"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        aria-label="Show password"
+                    >◉</button>
+
+                </div>
+
+                <div class="auth-options">
+
+                    <label class="remember-option">
+                        <input type="checkbox" id="remember">
+                        Remember Me
+                    </label>
+
+                    <a href="#" id="forgotPassword">Forgot Password?</a>
+
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Sign In &nbsp; ➜
+                </button>
+
+                <p id="loginMessage" class="auth-message" aria-live="polite"></p>
+
+            </form>
+
+            <div class="auth-bottom">
+                Don't have an account?
+                <a href="signup.html">Sign Up</a>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

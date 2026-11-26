@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttend | Attendance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="attendence.css">
+
+    <script src="teacher.js" defer></script>
+    <script src="attendence.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="cap-logo">🎓</div>
+            <h1>Smart<span>Attend</span></h1>
+            <p>Attendance Made Smart</p>
+        </div>
+
+        <nav class="navigation">
+
+            <a class="nav-link" href="dashboard.html">
+                <span>⌂</span>Dashboard
+            </a>
+
+            <a class="nav-link active" href="attendence.html">
+                <span>☑</span>Attendance
+            </a>
+
+            <a class="nav-link" href="student.html">
+                <span>♙</span>Students Info
+            </a>
+
+            <a class="nav-link" href="timetable.html">
+                <span>▦</span>Timetable
+            </a>
+
+            <a class="nav-link" href="report.html">
+                <span>▥</span>Reports
+            </a>
+
+            <a class="nav-link" href="setting.html">
+                <span>⚙</span>Settings
+            </a>
+
+            <a class="nav-link logout-link" href="logout.html">
+                <span>⇥</span>Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-cap">🎓</div>
+            <p>Track. Manage.<br>Achieve.</p>
+        </div>
+
+        <div class="wave wave-one"></div>
+        <div class="wave wave-two"></div>
+
+    </aside>
+
+
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle menu">
+                ☰
+            </button>
+
+            <div class="top-profile">
+
+                <div class="notification">
+                    ♧<span>2</span>
+                </div>
+
+                <div class="profile-dropdown">
+
+                    <button
+                        class="profile-button"
+                        id="profileButton"
+                        type="button">
+
+                        <span class="avatar" id="profileAvatar">SA</span>
+
+                        <span class="profile-name">
+                            <strong id="profileName">Teacher</strong>
+                        </span>
+
+                        <span class="dropdown-arrow">⌄</span>
+
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu">
+
+                        <h4>Faculty Details</h4>
+
+                        <p id="profileEmail"></p>
+
+                        <p id="profileSubject"></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+
+            <div class="page-title">
+
+                <div class="title-icon">▣</div>
+
+                <div>
+                    <h2>Attendance</h2>
+                    <p>Mark and manage students’ attendance</p>
+                </div>
+
+            </div>
+
+
+            <section class="filter-card">
+
+                <div class="filter-field">
+
+                    <label for="attendanceDate">
+                        ▣ &nbsp; Date
+                    </label>
+
+                    <input type="date" id="attendanceDate">
+
+                </div>
+
+
+                <div class="filter-field">
+
+                    <label>
+                        ◷ &nbsp; Current Time
+                    </label>
+
+                    <div class="live-time" id="liveTime">
+                        --:--:--
+                    </div>
+
+                </div>
+
+
+                <div class="filter-field">
+
+                    <label for="semesterSelect">
+                        ♧ &nbsp; Semester
+                    </label>
+
+                    <select id="semesterSelect">
+                        <option value="V Semester">V Semester</option>
+                    </select>
+
+                </div>
+
+
+                <div class="filter-field" id="batchField">
+
+                    <label for="sectionSelect">
+                        ♙ &nbsp; Lab Batch
+                    </label>
+
+                    <select id="sectionSelect">
+
+                        <option value="A1">A1</option>
+                        <option value="A2" selected>A2</option>
+
+                    </select>
+
+                </div>
+
+            </section>
+
+
+            <section class="current-period-card">
+
+                <div class="period-heading">
+
+                    <div>
+                        <h3>Current Session</h3>
+
+                        <p id="selectedDay">
+                            Select a date to view the timetable
+                        </p>
+                    </div>
+
+                    <span class="period-status" id="periodStatus">
+                        Checking schedule...
+                    </span>
+
+                </div>
+
+
+                <div class="period-details">
+
+                    <div>
+                        <small>Subject</small>
+                        <strong id="currentSubject">--</strong>
+                    </div>
+
+                    <div>
+                        <small>Period Time</small>
+                        <strong id="currentPeriodTime">--</strong>
+                    </div>
+
+                    <div>
+                        <small>Faculty</small>
+                        <strong id="currentFaculty">Not provided</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="subject-filter-card">
+
+                <div class="filter-field">
+
+                    <label for="subjectSelect">
+                        ▤ &nbsp; Scheduled Subjects for Selected Day
+                    </label>
+
+                    <select id="subjectSelect"></select>
+
+                </div>
+
+                <p id="subjectCodeNote">
+                    Lab batches apply only during lab periods.
+                </p>
+
+            </section>
+
+
+            <section class="attendance-card">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th class="number-column">#</th>
+                                <th>USN</th>
+                                <th>Student Name</th>
+                                <th>Attendance</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="studentRows"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

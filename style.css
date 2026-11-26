@@ -1,0 +1,934 @@
+
+/* SMARTATTEND - SHARED STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #092b50;
+    background: #f3f8ff;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+}
+
+/* HEADER */
+
+.navbar {
+    min-height: 88px;
+    background: #002b4d;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 8px 2%;
+    position: relative;
+    z-index: 20;
+}
+
+.college-brand,
+.smart-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.college-brand {
+    gap: 12px;
+}
+
+.college-brand img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.college-name {
+    display: flex;
+    flex-direction: column;
+    border-left: 2px solid rgba(255,255,255,.45);
+    padding-left: 14px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.college-name small {
+    font-size: 12px;
+}
+
+.smart-logo {
+    gap: 10px;
+    color: white;
+}
+
+.grad-cap {
+    font-size: 39px;
+}
+
+.smart-logo strong {
+    font-size: 24px;
+    white-space: nowrap;
+}
+
+.smart-logo strong span {
+    color: #08d5e8;
+}
+
+.smart-logo small {
+    display: block;
+    font: italic 12px Georgia, serif;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    flex: 1;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 13px;
+    white-space: nowrap;
+    padding: 11px 13px;
+    border-radius: 28px;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #00d3e5;
+    color: #002b4d;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    border-radius: 30px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.login-btn {
+    border: 1.5px solid white;
+    color: white;
+}
+
+.signup-btn {
+    background: white;
+    color: #002b4d;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HOME PAGE */
+
+.hero {
+    min-height: calc(100vh - 88px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: url("college-building.png") center/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0,38,66,.98) 0%,
+        rgba(0,38,66,.91) 35%,
+        rgba(0,38,66,.45) 58%,
+        rgba(0,38,66,.02) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 65px 7.5%;
+    max-width: 900px;
+    color: #fff;
+}
+
+.eyebrow {
+    color: #00d7e9;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px,4.3vw,65px);
+    line-height: 1.17;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 span {
+    color: #00d4e8;
+}
+
+.hero-description {
+    font-size: clamp(15px,1.45vw,20px);
+    line-height: 1.65;
+    max-width: 690px;
+    color: #edf6ff;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 40px;
+    padding: 15px 27px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: .2s;
+}
+
+.primary-btn {
+    background: #00d5e8;
+    color: #00324e;
+}
+
+.outline-btn {
+    border: 2px solid white;
+    color: white;
+    background: rgba(0,35,60,.2);
+}
+
+.primary-btn:hover,
+.outline-btn:hover {
+    transform: translateY(-3px);
+    background: white;
+    color: #00324e;
+}
+
+/* FEATURES AND HOW IT WORKS BACKGROUND */
+
+.features-page,
+.how-page {
+    min-height: calc(100vh - 88px);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 28px 4% 35px;
+    background:
+        linear-gradient(90deg,rgba(242,248,255,.96),rgba(242,248,255,.88)),
+        url("college-building.png") center/cover no-repeat;
+}
+
+.decor-corner {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 230px;
+    height: 170px;
+    background: linear-gradient(135deg,#42d1e5,#b7eff8);
+    clip-path: polygon(0 0,100% 0,0 100%);
+    opacity: .75;
+}
+
+.decor-dots {
+    position: absolute;
+    z-index: -1;
+    top: 115px;
+    left: 62px;
+    width: 100px;
+    height: 100px;
+    background-image: radial-gradient(#20a7d0 2px,transparent 2.5px);
+    background-size: 20px 20px;
+}
+
+.page-heading {
+    text-align: center;
+    margin: 5px auto 28px;
+    position: relative;
+    z-index: 1;
+}
+
+.heading-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #d9f3fc;
+    color: #07518b;
+    border-radius: 30px;
+    padding: 5px 17px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.heading-label i {
+    display: block;
+    width: 35px;
+    height: 2px;
+    background: #20a7d0;
+}
+
+.page-heading h1 {
+    font-size: clamp(38px,4.3vw,56px);
+    line-height: 1.2;
+    font-weight: 800;
+    color: #061e42;
+    margin: 7px 0;
+}
+
+.page-heading h1 span {
+    color: #159bc8;
+}
+
+.page-heading p {
+    font-size: 17px;
+    line-height: 1.55;
+    color: #173657;
+}
+
+/* FEATURES CARDS */
+
+.features-grid {
+    max-width: 1500px;
+    margin: 0 auto 25px;
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px 23px;
+    position: relative;
+    z-index: 1;
+}
+
+.feature-card {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 14px 17px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid #e0edf6;
+    border-radius: 24px;
+    box-shadow: 0 7px 22px rgba(20,70,110,.11);
+    transition: .2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(20,70,110,.16);
+}
+
+.feature-icon {
+    width: 83px;
+    height: 83px;
+    min-width: 83px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,#dff5fc,#c9edf9);
+    display: grid;
+    place-items: center;
+    color: #087db4;
+    font-size: 49px;
+    font-weight: 700;
+}
+
+.feature-card h2 {
+    font-size: 15px;
+    line-height: 1.4;
+    color: #071b3b;
+    margin-bottom: 5px;
+}
+
+.feature-card p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #173452;
+}
+
+.feature-arrow {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e4f3fc;
+    color: #07518b;
+    text-decoration: none;
+    font-size: 24px;
+}
+
+.feature-arrow:hover {
+    background: #00c9df;
+}
+
+/* HOW IT WORKS PREVIEW STYLES */
+
+.mini-process {
+    max-width: 1500px;
+    margin: 0 auto;
+    min-height: 150px;
+    border-radius: 26px;
+    padding: 17px 32px;
+    background: linear-gradient(105deg,#d7f0fc,#c6e9f9);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.mini-process-copy {
+    flex: 1;
+}
+
+.section-pill {
+    display: inline-block;
+    background: #a9e7f4;
+    color: #07518b;
+    padding: 4px 15px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.mini-process-copy h2 {
+    font-size: 25px;
+    margin: 5px 0;
+    color: #08274d;
+}
+
+.mini-process-copy h2 span {
+    color: #13a7d1;
+}
+
+.mini-process-copy p {
+    font-size: 14px;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 7px;
+    color: #07518b;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.mini-steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 12px;
+    flex: 1.3;
+}
+
+.mini-steps > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.mini-steps b {
+    position: absolute;
+    top: -8px;
+    right: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #19a8d1;
+    color: #fff;
+    font-size: 12px;
+    display: grid;
+    place-items: center;
+}
+
+.mini-steps span {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    color: #0877b6;
+    font-size: 35px;
+    font-weight: 700;
+}
+
+.mini-steps small {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 5px;
+    line-height: 1.3;
+}
+
+.mini-steps i {
+    height: 2px;
+    width: 55px;
+    background: #a6d7ee;
+}
+
+.contact-anchor {
+    height: 1px;
+}
+
+/* HOW IT WORKS PAGE */
+
+.how-page {
+    padding-top: 35px;
+}
+
+.how-heading {
+    margin-bottom: 58px;
+}
+
+.how-heading h1 {
+    font-size: clamp(44px,5vw,65px);
+    margin-top: 12px;
+}
+
+.how-heading p {
+    font-size: 18px;
+}
+
+.steps-grid {
+    max-width: 1550px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.step-card {
+    position: relative;
+    min-width: 0;
+    min-height: 305px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 13px 22px;
+    background: rgba(255,255,255,.93);
+    border: 1px solid #e0edf6;
+    border-radius: 29px;
+    box-shadow: 0 8px 22px rgba(31,91,133,.13);
+    transition: .2s;
+}
+
+.step-card:hover {
+    transform: translateY(-4px);
+}
+
+.step-badge {
+    position: absolute;
+    top: -19px;
+    min-width: 125px;
+    padding: 6px 18px;
+    border-radius: 30px;
+    background: #a9e8f5;
+    color: #06294e;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.step-art {
+    width: 165px;
+    height: 145px;
+    border-radius: 50%;
+    background: #e2f5fc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 12px;
+    color: #07558c;
+}
+
+.step-art > span {
+    font-size: 90px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.step-art b {
+    font-size: 34px;
+    color: #18a8d4;
+}
+
+.step-art .check {
+    position: absolute;
+    background: #23c43d;
+    color: white;
+    border-radius: 50%;
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    left: 59px;
+    top: 42px;
+    border: 5px solid white;
+}
+
+.step-art .laptop {
+    font-size: 105px;
+    color: #07558c;
+}
+
+.step-art .monitor {
+    font-size: 92px;
+    color: #0789c5;
+}
+
+.document-art b {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    background: #0877b6;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 3px solid white;
+}
+
+.step-card h2 {
+    font-size: 17px;
+    line-height: 1.4;
+    color: #071e43;
+    margin-bottom: 9px;
+}
+
+.step-card p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #183657;
+    max-width: 230px;
+}
+
+.step-arrow {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #e1f3fc;
+    border: 2px solid #d1eafa;
+    color: #07518b;
+    display: grid;
+    place-items: center;
+    font-size: 29px;
+    box-shadow: 0 4px 12px rgba(30,100,150,.12);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:1250px) {
+    .navbar {
+        gap: 12px;
+        padding-inline: 14px;
+    }
+
+    .college-brand img {
+        width: 57px;
+        height: 57px;
+    }
+
+    .college-name {
+        font-size: 11px;
+        padding-left: 9px;
+    }
+
+    .smart-logo strong {
+        font-size: 20px;
+    }
+
+    .grad-cap {
+        font-size: 32px;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+        padding: 9px;
+    }
+
+    .nav-buttons a {
+        font-size: 11px;
+        padding: 9px 11px;
+    }
+
+    .feature-card {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .feature-icon {
+        width: 67px;
+        height: 67px;
+        min-width: 67px;
+        font-size: 40px;
+    }
+
+    .feature-card h2 {
+        font-size: 13px;
+    }
+
+    .feature-card p {
+        font-size: 11px;
+    }
+
+    .steps-grid {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 30px 18px;
+    }
+
+    .step-arrow {
+        display: none;
+    }
+}
+
+@media(max-width:900px) {
+    .navbar {
+        min-height: 78px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links,
+    .nav-buttons {
+        display: none;
+    }
+
+    .nav-links.show {
+        display: flex;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        right: 0;
+        background: #002b4d;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px 22px;
+        gap: 5px;
+    }
+
+    .nav-links.show a {
+        font-size: 14px;
+    }
+
+    .nav-buttons.show {
+        display: flex;
+        position: absolute;
+        top: 310px;
+        left: 0;
+        right: 0;
+        background: #002b4d;
+        padding: 12px 22px 20px;
+        justify-content: flex-start;
+    }
+
+    .college-name {
+        display: none;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .mini-process {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mini-process-copy {
+        text-align: center;
+    }
+
+    .steps-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        row-gap: 38px;
+    }
+
+    .how-heading {
+        margin-bottom: 48px;
+    }
+}
+
+@media(max-width:560px) {
+    .navbar {
+        padding: 8px 13px;
+    }
+
+    .college-brand img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .smart-logo strong {
+        font-size: 18px;
+    }
+
+    .smart-logo small {
+        font-size: 10px;
+    }
+
+    .grad-cap {
+        font-size: 29px;
+    }
+
+    .hero {
+        min-height: calc(100vh - 78px);
+        background-position: 60% center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(90deg,rgba(0,38,66,.96),rgba(0,38,66,.72));
+    }
+
+    .hero-content {
+        padding: 45px 7%;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .primary-btn,
+    .outline-btn {
+        width: 100%;
+        font-size: 14px;
+        padding: 13px 18px;
+    }
+
+    .features-page,
+    .how-page {
+        padding: 27px 16px 35px;
+    }
+
+    .page-heading h1 {
+        font-size: 36px;
+    }
+
+    .page-heading p {
+        font-size: 13px;
+    }
+
+    .desktop-break {
+        display: none;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .feature-card {
+        min-height: 100px;
+    }
+
+    .mini-process {
+        padding: 20px 14px;
+    }
+
+    .mini-process-copy h2 {
+        font-size: 21px;
+    }
+
+    .mini-steps {
+        gap: 5px;
+        width: 100%;
+    }
+
+    .mini-steps span {
+        width: 58px;
+        height: 58px;
+        font-size: 27px;
+    }
+
+    .mini-steps i {
+        width: 22px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .step-card {
+        min-height: 275px;
+    }
+
+    .step-art {
+        width: 150px;
+        height: 135px;
+    }
+
+    .how-heading {
+        margin-bottom: 45px;
+    }
+
+    .how-heading p {
+        font-size: 13px;
+    }
+
+    .heading-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}

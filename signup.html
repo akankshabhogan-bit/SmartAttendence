@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartAttend | Sign Up</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="signup.css">
+
+    <script src="signup.js" defer></script>
+</head>
+
+<body>
+
+    <div class="signup-page">
+
+        <!-- HEADER -->
+        <header class="navbar">
+
+            <a class="college-brand" href="index.html">
+
+                <img src="college-logo.png" alt="S. G. Balekundri College Logo">
+
+                <span class="college-name">
+                    <strong>S. G. Balekundri</strong>
+                    <strong>Institute of Technology</strong>
+                    <small>Belagavi</small>
+                </span>
+
+            </a>
+
+            <a class="smart-logo" href="index.html">
+
+                <span class="grad-cap">🎓</span>
+
+                <span>
+                    <strong>Smart<span>Attend</span></strong>
+                    <small>Attendance Made Smart</small>
+                </span>
+
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="features.html">Explore Features</a>
+                <a href="howitworks.html">How It Works</a>
+            </nav>
+
+            <div class="nav-buttons">
+                <a class="login-btn" href="login.html">♟ Login</a>
+                <a class="signup-btn" href="signup.html">♟ Sign Up</a>
+            </div>
+
+        </header>
+
+
+        <!-- MAIN SIGNUP SECTION -->
+        <main class="signup-main">
+
+            <!-- LEFT WELCOME CONTENT -->
+            <section class="signup-welcome">
+
+                <h1>
+                    Create Your
+                    <span>SmartAttend</span>
+                    Account
+                </h1>
+
+                <div class="welcome-line"></div>
+
+                <p>
+                    Join SmartAttend to access attendance,
+                    class information and academic updates
+                    anytime, anywhere.
+                </p>
+
+                <ul>
+                    <li>✓ &nbsp; For Teachers &amp; Students</li>
+                    <li>✓ &nbsp; Secure &amp; Verified Registration</li>
+                    <li>✓ &nbsp; Quick and Easy Account Setup</li>
+                </ul>
+
+            </section>
+
+
+            <!-- RIGHT SIGNUP CARD -->
+            <section class="signup-card">
+
+                <!-- Circular Graduation Icon -->
+                <div class="auth-icon">
+                    <span>👤</span>
+                    <span>🎓</span>
+                </div>
+
+                <h2>Sign Up</h2>
+
+                <p class="signup-subtitle">
+                    Create a new SmartAttend account
+                </p>
+
+
+                <!-- ROLE SELECTION -->
+                <div class="signup-role-tabs">
+
+                    <button type="button"
+                            class="signup-role-tab active"
+                            data-role="teacher">
+                        ♟ Teacher
+                    </button>
+
+                    <button type="button"
+                            class="signup-role-tab"
+                            data-role="student">
+                        🎓 Student
+                    </button>
+
+                </div>
+
+
+                <form id="signupForm">
+
+                    <input type="hidden"
+                           id="signupRole"
+                           value="teacher">
+
+
+                    <!-- FULL NAME -->
+                    <div class="signup-field">
+
+                        <label for="fullName">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            required>
+
+                    </div>
+
+
+                    <!-- TEACHER ID / STUDENT USN -->
+                    <div class="signup-field">
+
+                        <label for="signupId" id="signupIdLabel">
+                            Teacher ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="signupId"
+                            name="signupId"
+                            placeholder="Enter your Teacher ID"
+                            required>
+
+                    </div>
+
+
+                    <!-- EMAIL ADDRESS -->
+                    <div class="signup-field">
+
+                        <label for="emailAddress">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="emailAddress"
+                            name="emailAddress"
+                            placeholder="Enter your email address"
+                            required>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="signup-field">
+
+                        <label for="signupPassword">
+                            Password
+                        </label>
+
+                        <div class="signup-password-box">
+
+                            <input
+                                type="password"
+                                id="signupPassword"
+                                name="password"
+                                placeholder="Create a password"
+                                required>
+
+                            <button type="button"
+                                    class="signup-eye"
+                                    data-target="signupPassword">
+                                ◉
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="signup-field">
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="signup-password-box">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Re-enter your password"
+                                required>
+
+                            <button type="button"
+                                    class="signup-eye"
+                                    data-target="confirmPassword">
+                                ◉
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SIGNUP BUTTON -->
+                    <button type="submit" class="signup-submit">
+                        Sign Up &nbsp; ➜
+                    </button>
+
+                    <p id="signupMessage"></p>
+
+                </form>
+
+
+                <!-- LOGIN LINK -->
+                <div class="signup-login-link">
+
+                    Already have an account?
+                    <a href="login.html">Login</a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
